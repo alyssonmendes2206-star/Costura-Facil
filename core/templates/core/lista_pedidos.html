@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosturaFácil — Pedidos</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #f8f9fa; color: #333; }
+        h1 { color: #2c3e50; }
+        .topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn { background: #2c3e50; color: #fff; padding: 10px 16px; text-decoration: none; border-radius: 6px; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #2c3e50; color: #fff; }
+        .vazio { text-align: center; padding: 30px; color: #777; }
+    </style>
+</head>
+<body>
+    <div class="topo">
+        <h1>CosturaFácil — Lista de Pedidos</h1>
+        <a class="btn" href="/admin/">Abrir Painel Admin</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Descrição</th>
+                <th>Status</th>
+                <th>Valor</th>
+                <th>Entrega</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pedido in pedidos %}
+            <tr>
+                <td>{{ pedido.cliente.nome }}</td>
+                <td>{{ pedido.descricao }}</td>
+                <td>{{ pedido.get_status_display }}</td>
+                <td>R$ {{ pedido.valor }}</td>
+                <td>{{ pedido.data_entrega|date:"d/m/Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="vazio">Nenhum pedido cadastrado ainda.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
